@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy · The Doc Knight</title>
+  <style>
+    body { margin:0; background:#0b0d12; color:#e7eaf0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
+    main { max-width:720px; margin:0 auto; padding:28px 18px 60px }
+    h1 { font-size:24px } h2 { font-size:17px; margin-top:26px; color:#9bd1ff }
+    p, li { color:#c9d3e5 } a { color:#9bd1ff } .muted { color:#9aa3b2; font-size:13px }
+    form { background:#131722; border:1px solid #243041; border-radius:12px; padding:16px; margin-top:10px }
+    label { display:block; margin:0 0 10px; font-weight:600 }
+    input, textarea, select { display:block; width:100%; margin-top:4px; padding:8px 10px; border-radius:8px; border:1px solid #243041; background:#1c2330; color:#e7eaf0; font:inherit; box-sizing:border-box }
+    textarea { min-height:80px }
+    button { background:#9bd1ff; color:#0b0d12; border:0; border-radius:999px; padding:10px 18px; font-weight:600; cursor:pointer }
+    .hidden { display:none }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/" class="muted">← UAP / Orb Atlas</a>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated December 23, 2026</p>
+
+  <p>This policy explains what The Doc Knight collects through uap-orb-atlas.netlify.app (the "Site"), through footage submissions, and through The Doc Knight Uploader, and what we do with it.</p>
+
+  <h2>1. What we collect</h2>
+  <ul>
+    <li><strong>Submissions:</strong> the footage or link you send, your description, date and general location of filming, your name or nickname, email, optional TikTok handle, your credit choice and your permission checkboxes.</li>
+    <li><strong>Contact messages:</strong> what you write in the contact form below and your email.</li>
+    <li><strong>Site usage:</strong> our host (Netlify) keeps standard server logs. A simple visitor counter is shown on the Atlas. We do not run advertising trackers.</li>
+  </ul>
+
+  <h2>2. How we use it</h2>
+  <ul>
+    <li>To review, analyze and, with your permission, feature your footage, and to credit you as you chose.</li>
+    <li>To contact you about your submission or your request.</li>
+  </ul>
+  <p>We do not sell your information or share it for advertising. We share it only with the services that run the Site and store submissions (Netlify, and Cloudflare for video storage), or when required by law.</p>
+
+  <h2>3. The Doc Knight Uploader and TikTok data</h2>
+  <p>The Doc Knight Uploader is a private tool used only by The Doc Knight on its own computer, with its own TikTok account. When the account owner authorizes it through TikTok Login Kit, it receives access to that account's basic profile, its public video list and statistics, and permission to upload videos to that account's TikTok inbox as drafts. Access tokens are stored only on the owner's computer, are never shared, and can be revoked at any time in TikTok's settings. The tool does not access, collect or store data about any other TikTok user.</p>
+
+  <h2>4. How long we keep it</h2>
+  <p>Submissions that are not featured are deleted within 12 months. For featured clips, we keep the submission and your permission record for as long as the video is published, so we can show where it came from. You can ask us to delete your information at any time.</p>
+
+  <h2>5. Your choices</h2>
+  <p>You can ask to see, correct or delete your information, or withdraw permission for future use of your footage, with the form below. We respond within 30 days.</p>
+
+  <h2>6. Children</h2>
+  <p>The submission form is for people 18 and older. We do not knowingly collect information from children.</p>
+
+  <h2>7. Changes</h2>
+  <p>We may update this policy. The date at the top shows the latest version.</p>
+
+  <h2 id="contact">8. Contact</h2>
+  <form name="doc-knight-contact" method="POST" action="/thanks-contact" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="subject" value="Doc Knight contact / privacy request (%{submissionId})">
+    <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+    <label>Request type
+      <select name="request_type">
+        <option>Question</option>
+        <option>Delete my information</option>
+        <option>Withdraw permission for my footage</option>
+        <option>Correct my credit</option>
+      </select>
+    </label>
+    <label>Your email <input type="email" name="email" required></label>
+    <label>Message <textarea name="message" required></textarea></label>
+    <button type="submit">Send</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Submit your footage · The Doc Knight</title>
+  <meta name="description" content="Send your UAP, orb or paranormal footage to The Doc Knight for frame-by-frame analysis on TikTok.">
+  <style>
+    :root { --bg:#0b0d12; --fg:#e7eaf0; --muted:#9aa3b2; --card:#131722; --border:#243041; --chip:#1c2330; --acc:#9bd1ff; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
+    main { max-width:680px; margin:0 auto; padding:28px 18px 60px }
+    a { color:var(--acc) }
+    h1 { font-size:26px; margin:6px 0 4px }
+    .lede { color:var(--muted); margin:0 0 22px }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:0 0 16px }
+    .card h2 { font-size:15px; margin:0 0 10px; color:var(--acc); letter-spacing:.02em }
+    label { display:block; margin:0 0 12px; font-weight:600 }
+    .hint { display:block; font-weight:400; color:var(--muted); font-size:13px }
+    input[type=text], input[type=email], input[type=url], input[type=date], textarea, select {
+      display:block; width:100%; margin-top:5px; padding:9px 10px; border-radius:8px;
+      border:1px solid var(--border); background:var(--chip); color:var(--fg); font:inherit }
+    textarea { min-height:96px; resize:vertical }
+    input[type=file] { margin-top:6px; color:var(--muted) }
+    .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; margin-bottom:10px }
+    .check input { margin-top:4px; flex:none }
+    .routes { margin:0; padding-left:18px; color:var(--muted) }
+    .routes li { margin:0 0 4px }
+    button { background:var(--acc); color:#0b0d12; border:0; border-radius:999px; padding:12px 22px; font:600 15px system-ui,sans-serif; cursor:pointer }
+    .hidden { display:none }
+    .back { font-size:13px }
+    footer { color:var(--muted); font-size:13px; margin-top:26px }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← UAP / Orb Atlas</a>
+  <h1>I can see what you're seeing.</h1>
+  <p class="lede">Send your UAP, orb or paranormal footage to The Doc Knight. Selected clips are analyzed on TikTok frame by frame, with your original shown side by side with the enhanced version.</p>
+
+  <div class="card">
+    <h2>Three ways to send a clip</h2>
+    <ul class="routes">
+      <li><strong>On TikTok:</strong> post your clip and tag <strong>@dr.serenityutah</strong> with Stitch or Duet turned on.</li>
+      <li><strong>By TikTok DM:</strong> message the video to @dr.serenityutah. We will ask your permission before using it.</li>
+      <li><strong>Here:</strong> use the form below. It's the best route for full-quality originals.</li>
+    </ul>
+  </div>
+
+  <form name="doc-knight-submission" method="POST" action="/thanks" enctype="multipart/form-data"
+        data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="subject" value="New footage submission (%{submissionId})">
+    <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+
+    <div class="card">
+      <h2>Your footage</h2>
+      <label>Link to the video
+        <span class="hint">Google Drive, Dropbox, iCloud, YouTube or TikTok link. Set sharing to "anyone with the link". Original, unedited files are best.</span>
+        <input type="url" name="video_link" placeholder="https://">
+      </label>
+      <label>Or attach a short clip (under 8 MB)
+        <span class="hint">Larger files: please use a link above.</span>
+        <input type="file" name="video_file" accept="video/*">
+      </label>
+      <label>When was it filmed?
+        <input type="date" name="date_filmed">
+      </label>
+      <label>Where? (city / area, no street address)
+        <input type="text" name="location" placeholder="e.g. Cedar City, Utah, looking west">
+      </label>
+      <label>What did you see?
+        <span class="hint">Direction, how long it lasted, sounds, how many objects, what the camera was (phone model, doorbell cam, etc.).</span>
+        <textarea name="description" required></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>About you</h2>
+      <label>Name or nickname
+        <input type="text" name="name" required>
+      </label>
+      <label>Email
+        <span class="hint">Only used to reach you about this clip.</span>
+        <input type="email" name="email" required>
+      </label>
+      <label>TikTok handle (optional)
+        <input type="text" name="tiktok_handle" placeholder="@yourhandle">
+      </label>
+      <label>How should we credit you on screen?
+        <select name="credit">
+          <option value="handle">My TikTok handle</option>
+          <option value="name">My name or nickname</option>
+          <option value="anonymous">Anonymous</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Permission</h2>
+      <label class="check"><input type="checkbox" name="owns_footage" value="yes" required>
+        <span>I filmed this footage myself, or I have the right to share it.</span></label>
+      <label class="check"><input type="checkbox" name="grants_permission" value="yes" required>
+        <span>I give The Doc Knight permission to show, enhance (zoom, stabilize, brighten, slow down, annotate) and discuss this footage on TikTok and other social platforms, with the original shown side by side, and credited as I chose above. I can withdraw this permission for future posts at any time.</span></label>
+      <label class="check"><input type="checkbox" name="age_18" value="yes" required>
+        <span>I am 18 or older.</span></label>
+      <label class="check"><input type="checkbox" name="no_private_people" value="yes" required>
+        <span>The clip does not show anyone's face, home address or license plate without their consent (we blur these when we can).</span></label>
+      <p class="hint">See the <a href="/terms">Terms</a> and the <a href="/privacy">Privacy Policy</a>.</p>
+    </div>
+
+    <button type="submit">Send to The Doc Knight</button>
+  </form>
+
+  <footer>Not every clip can be featured. Submitting does not guarantee your footage will appear.</footer>
+</main>
+</body>
+</html>
